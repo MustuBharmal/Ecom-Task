@@ -1,69 +1,92 @@
-# React + TypeScript + Vite
+2ee917005350f709ac4a180df66389424225f436# E-Commerce Store
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive e-commerce website built with React, TypeScript, and Tailwind CSS. Features a clean, contemporary design with full product management capabilities and user interface.
 
-Currently, two official plugins are available:
+![E-Commerce Store](https://img.shields.io/badge/React-19.1.1-blue?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-blue?logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.1.11-38B2AC?logo=tailwind-css)
+![Vite](https://img.shields.io/badge/Vite-7.1.2-646CFF?logo=vite)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+*Demo Recording*: Check out the demo recording in ⁠ src/assets/demo/demo_recording.mov ⁠ to see the application in action, showcasing all features including product browsing, search, filtering, and the interactive image gallery.
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Core Requirements (All Implemented)
+•⁠  ⁠✅ *Product Listing Page* - Display products with title, price, category, and image
+•⁠  ⁠✅ *Single Product Detail Page* - Comprehensive product view with image gallery
+•⁠  ⁠✅ *Filter by Category* - Real-time category filtering
+•⁠  ⁠✅ *Search by Title* - Instant product search functionality
+•⁠  ⁠✅ *User List Page* - Bonus feature with user management
+•⁠  ⁠✅ *Pagination* - Optional feature for both products and users
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 🎨 Modern Design Features
+•⁠  ⁠*Glassmorphism Header* - Semi-transparent header with backdrop blur
+•⁠  ⁠*Gradient Branding* - Beautiful blue-to-purple gradient logo
+•⁠  ⁠*Interactive Image Gallery* - Clickable thumbnails with visual feedback
+•⁠  ⁠*Responsive Design* - Optimized for all screen sizes
+•⁠  ⁠*Smooth Animations* - Elegant transitions and hover effects
+•⁠  ⁠*Modern UI Elements* - Rounded corners, subtle shadows, and clean typography
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+### 🔧 Technical Features
+•⁠  ⁠*TypeScript* - Full type safety and better development experience
+•⁠  ⁠*React 19* - Latest React features and performance optimizations
+•⁠  ⁠*Tailwind CSS* - Utility-first CSS framework for rapid development
+•⁠  ⁠*Vite* - Fast build tool and development server
+•⁠  ⁠*Error Handling* - Comprehensive error states and retry functionality
+•⁠  ⁠*Loading States* - Skeleton loaders and loading indicators
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Getting Started
+
+### Prerequisites
+•⁠  ⁠Node.js (version 16 or higher)
+•⁠  ⁠npm or yarn
+
+### Installation
+
+1.⁠ ⁠*Clone the repository*
+   ⁠ bash
+   git clone <repository-url>
+   cd ecomm-ass
+    ⁠
+
+2.⁠ ⁠*Install dependencies*
+   ⁠ bash
+   npm install
+    ⁠
+
+3.⁠ ⁠*Start the development server*
+   ⁠ bash
+   npm run dev
+    ⁠
+
+4.⁠ ⁠*Open your browser*
+   Navigate to ⁠ http://localhost:5173 ⁠
+
+### Available Scripts
+
+•⁠  ⁠⁠ npm run dev ⁠ - Start development server
+•⁠  ⁠⁠ npm run build ⁠ - Build for production
+•⁠  ⁠⁠ npm run preview ⁠ - Preview production build
+•⁠  ⁠⁠ npm run lint ⁠ - Run ESLint
+
+## 🏗️ Project Structure
+
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+src/
+├── components/          # React components
+│   ├── Header.tsx      # Modern consolidated header
+│   ├── ProductGrid.tsx # Product listing grid
+│   ├── ProductCard.tsx # Individual product card
+│   ├── ProductDetail.tsx # Product detail page with image gallery
+│   ├── UserList.tsx    # User management page
+│   ├── UserCard.tsx    # Individual user card
+│   └── Pagination.tsx  # Reusable pagination component
+├── services/           # API services
+│   └── api.ts         # External API integration
+├── types/             # TypeScript type definitions
+│   └── index.ts       # Product, Category, User interfaces
+├── assets/            # Static assets
+│   └── demo/          # Demo recordings and screenshots
+│       └── demo_recording.mov # Application demo video
+├── App.tsx            # Main application component
+└── main.tsx           # Application entry point
