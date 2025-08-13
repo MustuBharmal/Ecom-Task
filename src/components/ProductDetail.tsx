@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Product } from '../types';
 
 interface ProductDetailProps {
@@ -6,6 +7,12 @@ interface ProductDetailProps {
 }
 
 export default function ProductDetail({ product, onBack }: ProductDetailProps) {
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+
+  const handleImageClick = (index: number) => {
+    setSelectedImageIndex(index);
+  };
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <button
@@ -22,7 +29,7 @@ export default function ProductDetail({ product, onBack }: ProductDetailProps) {
         <div className="space-y-4">
           <div className="aspect-square overflow-hidden rounded-lg bg-gray-100">
             <img
-              src={product.images[0] || '/placeholder-image.jpg'}
+              src={product.images[selectedImageIndex] || '/placeholder-image.jpg'}
               alt={product.title}
               className="w-full h-full object-cover"
             />
@@ -30,12 +37,20 @@ export default function ProductDetail({ product, onBack }: ProductDetailProps) {
           
           {product.images.length > 1 && (
             <div className="grid grid-cols-4 gap-2">
-              {product.images.slice(1, 5).map((image, index) => (
-                <div key={index} className="aspect-square overflow-hidden rounded-lg bg-gray-100">
+              {product.images.map((image, index) => (
+                <div 
+                  key={index} 
+                  className={`aspect-square overflow-hidden rounded-lg bg-gray-100 cursor-pointer transition-all duration-200 ${
+                    selectedImageIndex === index 
+                      ? 'ring-2 ring-blue-500 ring-offset-2' 
+                      : 'hover:opacity-80'
+                  }`}
+                  onClick={() => handleImageClick(index)}
+                >
                   <img
                     src={image}
-                    alt={`${product.title} ${index + 2}`}
-                    className="w-full h-full object-cover cursor-pointer hover:opacity-80"
+                    alt={`${product.title} ${index + 1}`}
+                    className="w-full h-full object-cover"
                   />
                 </div>
               ))}

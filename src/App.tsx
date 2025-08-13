@@ -2,7 +2,6 @@ import { useState, useMemo, useEffect } from 'react';
 import type { Product, Category, User } from './types';
 import { productsApi, categoriesApi, usersApi, ApiError } from './services/api';
 import Header from './components/Header';
-import Navigation from './components/Navigation';
 import ProductGrid from './components/ProductGrid';
 import ProductDetail from './components/ProductDetail';
 import UserList from './components/UserList';
@@ -128,9 +127,6 @@ function App() {
         selectedCategory={selectedCategory}
         onCategoryChange={handleCategoryChange}
         categories={categoryNames}
-      />
-      
-      <Navigation 
         currentView={currentView}
         onViewChange={setCurrentView}
       />
