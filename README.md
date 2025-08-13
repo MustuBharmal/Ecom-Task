@@ -1,5 +1,3 @@
-2ee917005350f709ac4a180df66389424225f436# E-Commerce Store
-
 A modern, responsive e-commerce website built with React, TypeScript, and Tailwind CSS. Features a clean, contemporary design with full product management capabilities and user interface.
 
 ![E-Commerce Store](https://img.shields.io/badge/React-19.1.1-blue?logo=react)
